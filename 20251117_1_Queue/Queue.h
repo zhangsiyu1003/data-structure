@@ -8,8 +8,8 @@
 typedef int QDataType;
 
 typedef struct QueueNode {
-	struct QueueNode* next;
 	QDataType val;
+	struct QueueNode* next;
 }QNode;
 
 typedef struct Queue {
