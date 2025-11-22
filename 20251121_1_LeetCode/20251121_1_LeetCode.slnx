@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="20251121_1_LeetCode.vcxproj" />
+  <Project Path="20251121_1_LeetCode.vcxproj" Id="2564e56a-1354-48d1-9d79-92abb81fa93b" />
 </Solution>
