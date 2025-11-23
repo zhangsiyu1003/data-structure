@@ -39,3 +39,30 @@ void BubbleSort(int* a, int n) {
 		}
 	}
 }
+
+void ShellSort(int* a, int n) {
+	int gap = n;
+	while (gap > 1) {
+		gap = gap / 3 + 1;
+		// +1可以保证最后一次gap一定是1
+		// gap>1时是预排序，gap==1时是直接插入排序
+		for (int i = 0; i < n - gap; ++i) {
+			int end = i;
+			int tmp = a[end + gap];
+			while (end >= 0) {
+				if (tmp < a[end]) {
+					a[end + gap] = a[end];
+					end -= gap;
+				}
+				else {
+					break;
+				}
+			}
+			a[end + gap] = tmp;
+		}
+	}
+}
+
+void SelectSort(int* a, int n) {
+
+}
