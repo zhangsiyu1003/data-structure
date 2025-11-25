@@ -370,3 +370,138 @@ void MergeSort(int* a, int n) {
 	free(tmp);
 	tmp = NULL;
 }
+
+//// 归并排序非递归
+//// 只能排序2^n个数据，否则存在越界风险
+//void MergeSortNonR(int* a, int n) {
+//	int* tmp = (int*)malloc(sizeof(int) * n);
+//	if (tmp == NULL) {
+//		perror("malloc fail");
+//		return;
+//	}
+//
+//	// gap每组归并数据的数据个数
+//	int gap = 1;
+//	while (gap < n) {
+//		// i 控制每组归并的起始位置
+//		for (int i = 0; i < n; i += 2 * gap) {
+//			// [begin1,end1][begin2,end2]
+//			int begin1 = i, end1 = i + gap - 1;
+//			int begin2 = i + gap, end2 = i + 2 * gap - 1;
+//
+//			int j = i;
+//			while (begin1 <= end1 && begin2 <= end2) {
+//				if (a[begin1] < a[begin2]) {
+//					tmp[j++] = a[begin1++];
+//				}
+//				else {
+//					tmp[j++] = a[begin2++];
+//				}
+//			}
+//
+//			while (begin1 <= end1) {
+//				tmp[j++] = a[begin1++];
+//			}
+//			while (begin2 <= end2) {
+//				tmp[j++] = a[begin2++];
+//			}
+//
+//			memcpy(a + i, tmp + i, sizeof(int) * (end2 - i + 1));
+//		}
+//		gap *= 2;
+//	}
+//	
+//
+//	free(tmp);
+//	tmp = NULL;
+//}
+
+void MergeSortNonR(int* a, int n) {
+	int* tmp = (int*)malloc(sizeof(int) * n);
+	if (tmp == NULL) {
+		perror("malloc fail");
+		return;
+	}
+
+	// gap每组归并数据的数据个数
+	int gap = 1;
+	while (gap < n) {
+		// i 控制每组归并的起始位置
+		for (int i = 0; i < n; i += 2 * gap) {
+			// [begin1,end1][begin2,end2]
+			int begin1 = i, end1 = i + gap - 1;
+			int begin2 = i + gap, end2 = i + 2 * gap - 1;
+
+			// 第二组越界(不存在)，这组不需要归并
+			if (begin2 >= n) {
+				break;
+			}
+
+			// begin2没越界但end2越界，修正end2继续归并
+			if (end2 >= n) {
+				end2 = n - 1;
+			}
+
+			int j = i;
+			while (begin1 <= end1 && begin2 <= end2) {
+				if (a[begin1] < a[begin2]) {
+					tmp[j++] = a[begin1++];
+				}
+				else {
+					tmp[j++] = a[begin2++];
+				}
+			}
+
+			while (begin1 <= end1) {
+				tmp[j++] = a[begin1++];
+			}
+			while (begin2 <= end2) {
+				tmp[j++] = a[begin2++];
+			}
+
+			// 归并一组拷贝一次。如果全部归并完成再整体拷贝，会丢失数据
+			memcpy(a + i, tmp + i, sizeof(int) * (end2 - i + 1));
+		}
+		gap *= 2;
+	}
+
+
+	free(tmp);
+	tmp = NULL;
+}
+
+// 计数排序(非比较排序)：统计数据出现的个数
+// 只适合整数、范围集中的
+void CountSort(int* a, int n) {
+	int min = a[0], max = a[0];
+	for (int i = 1; i < n; i++) {
+		if (a[i] < min) {
+			min = a[i];
+		}
+		if (a[i] > max) {
+			max = a[i];
+		}
+	}
+
+	int range = max - min + 1;
+	int* count = (int*)calloc(range, sizeof(int));
+	if (count == NULL) {
+		perror("calloc fail");
+		return;
+	}
+
+	// 统计次数
+	for (int i = 0; i < n; i++) {
+		count[a[i] - min]++;
+	}
+
+	// 排序：利用在count数组的自然序号排序
+	int j = 0;
+	for (int i = 0; i < range; i++) {
+		while (count[i]--) {
+			a[j++] = i + min;
+		}
+	}
+
+	free(count);
+}
