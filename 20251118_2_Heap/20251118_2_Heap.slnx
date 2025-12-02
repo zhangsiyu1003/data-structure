@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="20251118_2_Heap.vcxproj" />
+  <Project Path="20251118_2_Heap.vcxproj" Id="ba23e656-eedd-4325-9704-38619c4e362e" />
 </Solution>
