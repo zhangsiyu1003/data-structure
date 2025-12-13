@@ -25,7 +25,7 @@ void TestOP()
 	}
 
 	int begin1 = clock();
-	//InsertSort(a1, N);
+	InsertSort(a1, N);
 	int end1 = clock();
 
 	int begin2 = clock();
@@ -35,7 +35,7 @@ void TestOP()
 	//PrintArray(a2, N);
 
 	int begin3 = clock();
-	//SelectSort(a3, N);
+	SelectSort(a3, N);
 	int end3 = clock();
 
 	int begin4 = clock();
@@ -47,11 +47,11 @@ void TestOP()
 	int end5 = clock();
 
 	int begin6 = clock();
-	//MergeSort(a6, N);
+	MergeSort(a6, N);
 	int end6 = clock();
 
 	int begin7 = clock();
-	//BubbleSort(a7, N);
+	BubbleSort(a7, N);
 	int end7 = clock();
 
 	printf("InsertSort:%d\n", end1 - begin1);
@@ -73,7 +73,7 @@ void TestOP()
 
 int main() {
 
-	int a[] = { 2,4,1,7,0,8,5,3,6,9 };
+	//int a[] = { 2,4,1,7,0,8,5,3,6,9 };
 
 	//int a[] = { 10,6,7,1,3,9,4,2 };
 	
@@ -93,13 +93,13 @@ int main() {
 
 	//MergeSortNonR(a, sizeof(a) / sizeof(a[0]));
 
-	CountSort(a, sizeof(a) / sizeof(a[0]));
+	//CountSort(a, sizeof(a) / sizeof(a[0]));
 
-	for (int i = 0; i < sizeof(a) / sizeof(a[0]); i++) {
-		printf("%d ", a[i]);
-	}
+	//for (int i = 0; i < sizeof(a) / sizeof(a[0]); i++) {
+	//	printf("%d ", a[i]);
+	//}
 
-	//TestOP();
+	TestOP();
 
 	return 0;
 }
